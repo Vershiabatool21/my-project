@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Essence d'Or | Artisanal Haute Parfumerie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#08060C',
+                        charcoal: '#120E1A',
+                        amethyst: '#A855F7',
+                        orchid: '#D8B4FE',
+                        velvet: '#6B21A8',
+                        ivory: '#F8F5FC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #08060C;
+            color: #F8F5FC;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(8, 6, 12, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        .purple-gradient-text {
+            background: linear-gradient(135deg, #F3E8FF 0%, #C084FC 50%, #7E22CE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bottle-card:hover .bottle-img {
+            transform: scale(1.06) translateY(-4px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08060C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B0764;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A855F7;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amethyst selection:text-ivory">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed w-full z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="font-serif text-2xl md:text-3xl tracking-widest uppercase purple-gradient-text font-semibold">
+                    L'Essence d'Or
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.2em] text-ivory/80">
+                    <a href="#products" class="hover:text-amethyst transition-colors py-2">Products</a>
+                    <a href="#about" class="hover:text-amethyst transition-colors py-2">About Us</a>
+                    <a href="#contact" class="hover:text-amethyst transition-colors py-2">Contact Us</a>
+                </div>
+
+                <!-- Right Actions: Cart & Mobile Toggle -->
+                <div class="flex items-center space-x-6">
+                    <button onclick="toggleCart()" class="relative group flex items-center space-x-2 text-xs uppercase tracking-widest hover:text-amethyst transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amethyst" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="cart-badge" class="bg-amethyst text-ivory font-semibold text-[10px] w-5 h-5 rounded-full flex items-center justify-center transition-transform group-hover:scale-110">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-ivory hover:text-amethyst focus:outline-none">
+                        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-amethyst/20 px-6 py-6 space-y-4">
+            <a href="#products" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory hover:text-amethyst">Products</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory hover:text-amethyst">About Us</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-ivory hover:text-amethyst">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Ambient Purple & Black Glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(168,85,247,0.18)_0%,_rgba(8,6,12,1)_72%)]"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <p class="text-orchid uppercase tracking-[0.35em] text-xs md:text-sm mb-6">Grasse • Paris • Haute Parfumerie</p>
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal leading-tight mb-8">
+                Scents Crafted From <br>
+                <span class="italic purple-gradient-text">Liquid Memory</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-ivory/70 text-sm md:text-base font-light leading-relaxed mb-12">
+                Small-batch extraits de parfum macerated in dark glass vessels for six months. Discover rare botanicals distilled into timeless midnight signatures.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                <a href="#products" class="w-full sm:w-auto px-10 py-4 bg-amethyst text-ivory text-xs font-semibold uppercase tracking-[0.2em] hover:bg-velvet transition-all duration-300">
+                    Explore Collection
+                </a>
+                <a href="#about" class="w-full sm:w-auto px-10 py-4 border border-amethyst/50 text-ivory text-xs uppercase tracking-[0.2em] hover:border-amethyst hover:text-orchid transition-all duration-300">
+                    Our Heritage
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="py-28 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-orchid uppercase tracking-[0.3em] text-xs">The Atelier Vault</span>
+            <h2 class="font-serif text-4xl md:text-5xl mt-3 mb-6">Signature Extraits</h2>
+            <p class="text-ivory/60 max-w-lg mx-auto text-sm font-light">Filter by olfactory family or inspect the fragrance pyramid of each creation.</p>
+            
+            <!-- Interactive Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mt-10" id="filter-buttons">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2.5 text-xs uppercase tracking-widest border border-amethyst bg-amethyst text-ivory font-medium transition-all" data-filter="all">All Scents</button>
+                <button onclick="filterProducts('woody')" class="filter-btn px-6 py-2.5 text-xs uppercase tracking-widest border border-white/15 text-ivory/70 hover:border-amethyst hover:text-orchid transition-all" data-filter="woody">Woody & Oud</button>
+                <button onclick="filterProducts('floral')" class="filter-btn px-6 py-2.5 text-xs uppercase tracking-widest border border-white/15 text-ivory/70 hover:border-amethyst hover:text-orchid transition-all" data-filter="floral">Floral & Amber</button>
+                <button onclick="filterProducts('fresh')" class="filter-btn px-6 py-2.5 text-xs uppercase tracking-widest border border-white/15 text-ivory/70 hover:border-amethyst hover:text-orchid transition-all" data-filter="fresh">Citrus & Vetiver</button>
+            </div>
+        </div>
+
+        <!-- Product Grid (Populated via JS) -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Cards injected dynamically -->
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-28 bg-charcoal border-y border-purple-900/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Visual Architectural Frame -->
+                <div class="relative">
+                    <div class="aspect-[4/5] bg-obsidian border border-amethyst/30 p-8 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(168,85,247,0.22),_transparent_62%)]"></div>
+                        <div class="relative z-10 flex justify-between items-center text-xs tracking-widest text-orchid uppercase">
+                            <span>Est. 1924</span>
+                            <span>Grasse, France</span>
+                        </div>
+                        
+                        <!-- Minimalist SVG Perfume Vessel Illustration -->
+                        <div class="relative z-10 my-auto flex justify-center">
+                            <svg class="w-48 h-64 text-orchid" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="78" y="20" width="44" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="88" y="52" width="24" height="18" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M45 85C45 76.7157 51.7157 70 60 70H140C148.284 70 155 76.7157 155 85V225C155 233.284 148.284 240 140 240H60C51.7157 240 45 233.284 45 225V85Z" stroke="currentColor" stroke-width="1.5" fill="rgba(168,85,247,0.1)"/>
+                                <rect x="65" y="110" width="70" height="90" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                                <text x="100" y="152" text-anchor="middle" fill="currentColor" font-family="serif" font-size="12" letter-spacing="3">EXTRAIT</text>
+                                <text x="100" y="170" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="8" letter-spacing="2">100 ML</text>
+                            </svg>
+                        </div>
+
+                        <div class="relative z-10 border-t border-white/10 pt-4 flex justify-between text-xs text-ivory/50">
+                            <span>32% Pure Perfume Oil</span>
+                            <span>Hand-Numbered Flacons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story & Interactive Craft Tabs -->
+                <div>
+                    <span class="text-orchid uppercase tracking-[0.3em] text-xs">About Us</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-3 mb-6 leading-tight">A Century of Slow Botanical Alchemy</h2>
+                    <p class="text-ivory/75 font-light leading-relaxed mb-8">
+                        Founded in the hills above Grasse, <strong class="text-ivory font-medium">L'Essence d'Or</strong> rejects synthetic shortcuts. Every harvest is cold-pressed or steam-distilled at peak bloom, then rested in dark glass demi-johns to achieve unmatched depth and 14-hour skin longevity.
+                    </p>
+
+                    <!-- Interactive Pillar Tabs -->
+                    <div class="border-b border-white/15 flex space-x-8 mb-6">
+                        <button onclick="switchAboutTab('sourcing')" class="about-tab pb-3 text-xs uppercase tracking-widest border-b-2 border-amethyst text-orchid font-medium" data-tab="sourcing">01. Sourcing</button>
+                        <button onclick="switchAboutTab('maceration')" class="about-tab pb-3 text-xs uppercase tracking-widest border-b-2 border-transparent text-ivory/50 hover:text-ivory" data-tab="maceration">02. Maceration</button>
+                        <button onclick="switchAboutTab('sustainability')" class="about-tab pb-3 text-xs uppercase tracking-widest border-b-2 border-transparent text-ivory/50 hover:text-ivory" data-tab="sustainability">03. Refill Atelier</button>
+                    </div>
+
+                    <div id="about-tab-content" class="min-h-[110px] text-sm text-ivory/70 font-light leading-relaxed">
+                        We partner directly with family-owned growers for Calabrian bergamot, Mysore sandalwood, and Damask roses picked exclusively at dawn before the sun evaporates their volatile heart oils.
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 mt-8 border-t border-white/10">
+                        <div>
+                            <div class="font-serif text-3xl text-amethyst">180+</div>
+                            <div class="text-[11px] uppercase tracking-wider text-ivory/50 mt-1">Days Aged</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-3xl text-amethyst">32%</div>
+                            <div class="text-[11px] uppercase tracking-wider text-ivory/50 mt-1">Oil Concentration</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-3xl text-amethyst">100%</div>
+                            <div class="text-[11px] uppercase tracking-wider text-ivory/50 mt-1">Cruelty Free</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="py-28 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <span class="text-orchid uppercase tracking-[0.3em] text-xs">Contact Us</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mt-3 mb-4">Bespoke Consultations & Inquiries</h2>
+                    <p class="text-ivory/70 text-sm font-light leading-relaxed">
+                        Whether you are seeking a signature scent recommendation, private atelier booking, or wholesale partnership, our fragrance concierges respond within 24 hours.
+                    </p>
+                </div>
+
+                <div class="space-y-5 text-sm border-t border-white/10 pt-8">
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-orchid mb-1">Paris Flagship Boutique</div>
+                        <p class="text-ivory/75 font-light">24 Rue Saint-Honoré, 75001 Paris, France</p>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-orchid mb-1">Private Concierge</div>
+                        <p class="text-ivory/75 font-light">concierge@lessencedor.com • +33 1 42 68 55 00</p>
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase tracking-widest text-orchid mb-1">Atelier Hours</div>
+                        <p class="text-ivory/75 font-light">Tue – Sun: 10:30 AM – 7:30 PM CET</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Form -->
+            <div class="lg:col-span-7 bg-charcoal border border-purple-900/35 p-8 md:p-12">
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-ivory/60 mb-2">Full Name *</label>
+                            <input type="text" required placeholder="Camille Laurent" class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-ivory focus:outline-none focus:border-amethyst transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-ivory/60 mb-2">Email Address *</label>
+                            <input type="email" required placeholder="camille@domain.com" class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-ivory focus:outline-none focus:border-amethyst transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-ivory/60 mb-2">Inquiry Subject</label>
+                        <select class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-ivory focus:outline-none focus:border-amethyst transition-colors">
+                            <option>Personal Fragrance Consultation</option>
+                            <option>Order & Shipping Assistance</option>
+                            <option>Custom Engraved Flacon</option>
+                            <option>Press & Boutique Partnerships</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-ivory/60 mb-2">Your Message *</label>
+                        <textarea rows="4" required placeholder="Tell us about the notes you gravitate toward..." class="w-full bg-obsidian border border-white/15 px-4 py-3.5 text-sm text-ivory focus:outline-none focus:border-amethyst transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-amethyst text-ivory text-xs font-semibold uppercase tracking-[0.2em] hover:bg-velvet transition-all duration-300">
+                        Send Message
+                    </button>
+                </form>
+
+                <!-- Confirmation Feedback -->
+                <div id="contact-success" class="hidden mt-6 p-4 border border-amethyst/50 bg-amethyst/15 text-orchid text-sm text-center">
+                    Thank you. Your inquiry has been received by our Paris concierge desk.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-purple-900/30 py-12 px-6 text-center text-xs text-ivory/40 tracking-widest uppercase">
+        <p class="font-serif text-lg text-orchid mb-3">L'Essence d'Or</p>
+        <p>© 2026 L'Essence d'Or Parfums. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCENT NOTES MODAL (Interactive Quick View) -->
+    <div id="notes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-charcoal border border-amethyst/40 max-w-lg w-full p-8 relative shadow-2xl">
+            <button onclick="closeNotesModal()" class="absolute top-5 right-5 text-ivory/60 hover:text-amethyst text-xl">&times;</button>
+            <span id="modal-category" class="text-orchid text-[11px] uppercase tracking-[0.25em]"></span>
+            <h3 id="modal-title" class="font-serif text-3xl mt-1 mb-2"></h3>
+            <p id="modal-price" class="text-amethyst font-medium mb-6"></p>
+            
+            <div class="space-y-4 border-y border-white/10 py-5 mb-6 text-sm">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-ivory/50 block">Top Notes</span>
+                    <span id="modal-top" class="text-ivory"></span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-ivory/50 block">Heart Notes</span>
+                    <span id="modal-heart" class="text-ivory"></span>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-ivory/50 block">Base Notes</span>
+                    <span id="modal-base" class="text-ivory"></span>
+                </div>
+            </div>
+
+            <button id="modal-add-btn" class="w-full py-3.5 bg-amethyst text-ivory text-xs font-semibold uppercase tracking-[0.2em] hover:bg-velvet transition-colors">
+                Add to Shopping Bag
+            </button>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-charcoal border-l border-amethyst/30 p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between border-b border-white/10 pb-5">
+                    <h3 class="font-serif text-2xl">Your Shopping Bag</h3>
+                    <button onclick="toggleCart()" class="text-ivory/60 hover:text-amethyst text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-6 space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                    <!-- Cart items injected here -->
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-6">
+                <div class="flex justify-between text-sm mb-4">
+                    <span class="text-ivory/60 uppercase tracking-widest">Subtotal</span>
+                    <span id="cart-total" class="text-amethyst font-semibold text-lg">$0</span>
+                </div>
+                <button onclick="checkoutDemo()" class="w-full py-4 bg-amethyst text-ivory text-xs font-semibold uppercase tracking-[0.2em] hover:bg-velvet transition-colors">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-amethyst text-ivory px-6 py-3.5 text-xs font-semibold uppercase tracking-widest shadow-xl">
+        Added to your bag
+    </div>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Perfume Catalog Data
+        const perfumes = [
+            {
+                id: 1,
+                name: "Oud Impérial",
+                category: "woody",
+                categoryLabel: "Woody & Oud",
+                price: 240,
+                size: "100ml Extrait",
+                top: "Saffron Threads, Pink Peppercorn, Cardamom",
+                heart: "Aged Cambodian Oud, Turkish Rose",
+                base: "Smoked Amber, Mysore Sandalwood, Labdanum",
+                accent: "from-purple-950/60 to-obsidian"
+            },
+            {
+                id: 2,
+                name: "Nuit de Velours",
+                category: "floral",
+                categoryLabel: "Floral & Amber",
+                price: 210,
+                size: "100ml Extrait",
+                top: "Blackcurrant Bud, Mandarin Zest",
+                heart: "Night-Blooming Jasmine, Damask Rose, Iris",
+                base: "Madagascar Vanilla Bean, Benzoin, White Musk",
+                accent: "from-fuchsia-950/55 to-obsidian"
+            },
+            {
+                id: 3,
+                name: "Vétiver Solis",
+                category: "fresh",
+                categoryLabel: "Citrus & Vetiver",
+                price: 195,
+                size: "100ml Extrait",
+                top: "Calabrian Bergamot, Neroli Blossom, Petitgrain",
+                heart: "Crushed Fig Leaf, Juniper Berry",
+                base: "Haitian Vetiver, Atlas Cedarwood, Oakmoss",
+                accent: "from-violet-950/60 to-obsidian"
+            },
+            {
+                id: 4,
+                name: "Ambre Mystique",
+                category: "floral",
+                categoryLabel: "Floral & Amber",
+                price: 225,
+                size: "100ml Extrait",
+                top: "Cinnamon Bark, Blood Orange",
+                heart: "Orange Blossom, Ylang-Ylang, Incense",
+                base: "Golden Ambergris, Tonka Bean, Patchouli",
+                accent: "from-purple-900/50 to-obsidian"
+            },
+            {
+                id: 5,
+                name: "Cèdre Noir",
+                category: "woody",
+                categoryLabel: "Woody & Oud",
+                price: 215,
+                size: "100ml Extrait",
+                top: "Black Pepper, Cypress Needle",
+                heart: "Virginia Cedar, Guaiac Wood, Violet Leaf",
+                base: "Suede Leather, Birch Tar, Dark Musk",
+                accent: "from-indigo-950/60 to-obsidian"
+            },
+            {
+                id: 6,
+                name: "Bergamote Blanche",
+                category: "fresh",
+                categoryLabel: "Citrus & Vetiver",
+                price: 185,
+                size: "100ml Extrait",
+                top: "Amalfi Lemon, White Grapefruit, Verbena",
+                heart: "White Tea, Jasmine Sambac",
+                base: "Ambrette Seed, Driftwood, Clean Musk",
+                accent: "from-purple-950/45 to-obsidian"
+            }
+        ];
+
+        let cart = [];
+
+        // Render Product Cards
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = filter === 'all' ? perfumes : perfumes.filter(p => p.category === filter);
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="bottle-card group bg-charcoal border border-purple-900/30 hover:border-amethyst/60 transition-all duration-500 flex flex-col justify-between">
+                    <div>
+                        <!-- Stylized Bottle Visual -->
+                        <div class="h-72 bg-gradient-to-b ${product.accent} relative flex items-center justify-center p-8 overflow-hidden border-b border-white/5">
+                            <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.2em] text-ivory/50">${product.size}</span>
+                            <button onclick="openNotesModal(${product.id})" class="absolute top-4 right-4 text-[10px] uppercase tracking-widest text-orchid border border-amethyst/40 px-3 py-1 hover:bg-amethyst hover:text-ivory transition-colors">
+                                Scent Notes
+                            </button>
+                            
+                            <!-- Custom SVG Perfume Flacon -->
+                            <div class="bottle-img transition-transform duration-500 flex flex-col items-center">
+                                <div class="w-7 h-5 bg-gradient-to-r from-purple-300 via-amethyst to-purple-800 rounded-t-xs"></div>
+                                <div class="w-4 h-3 bg-amethyst/80"></div>
+                                <div class="w-24 h-32 rounded-sm border border-amethyst/45 bg-obsidian/85 backdrop-blur-md flex flex-col items-center justify-center p-3 shadow-2xl">
+                                    <span class="font-serif text-xs text-center tracking-wider text-orchid leading-tight">${product.name}</span>
+                                    <span class="w-6 h-[1px] bg-amethyst/60 my-2"></span>
+                                    <span class="text-[8px] uppercase tracking-[0.2em] text-ivory/50">Parfum</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-[11px] uppercase tracking-widest text-orchid">${product.categoryLabel}</span>
+                                <span class="font-serif text-xl text-ivory">$${product.price}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl mb-3">${product.name}</h3>
+                            <p class="text-xs text-ivory/60 font-light line-clamp-2 leading-relaxed">
+                                ${product.top} • ${product.heart}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <button onclick="addToCart(${product.id})" class="w-full py-3.5 border border-amethyst/50 text-orchid text-xs uppercase tracking-[0.2em] hover:bg-amethyst hover:text-ivory font-medium transition-all duration-300">
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Category Filter Handler
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-amethyst', 'text-ivory', 'border-amethyst', 'font-medium');
+                    btn.classList.remove('text-ivory/70', 'border-white/15');
+                } else {
+                    btn.classList.remove('bg-amethyst', 'text-ivory', 'border-amethyst', 'font-medium');
+                    btn.classList.add('text-ivory/70', 'border-white/15');
+                }
+            });
+            renderProducts(category);
+        }
+
+        // About Section Interactive Tabs
+        const aboutContent = {
+            sourcing: "We partner directly with family-owned growers for Calabrian bergamot, Mysore sandalwood, and Damask roses picked exclusively at dawn before the sun evaporates their volatile heart oils.",
+            maceration: "Unlike mass-market fragrances bottled within days, our extraits rest for six full months in temperature-controlled dark glass demi-johns, allowing top, heart, and base molecules to fuse seamlessly.",
+            sustainability: "Every flacon is crafted from recyclable French heavyweight glass with a screw-neck atomizer, allowing you to refill your signature bottle at any boutique or via our home refill flasks."
+        };
+
+        function switchAboutTab(tabKey) {
+            document.querySelectorAll('.about-tab').forEach(tab => {
+                if (tab.dataset.tab === tabKey) {
+                    tab.classList.add('border-amethyst', 'text-orchid', 'font-medium');
+                    tab.classList.remove('border-transparent', 'text-ivory/50');
+                } else {
+                    tab.classList.remove('border-amethyst', 'text-orchid', 'font-medium');
+                    tab.classList.add('border-transparent', 'text-ivory/50');
+                }
+            });
+            document.getElementById('about-tab-content').textContent = aboutContent[tabKey];
+        }
+
+        // Scent Notes Modal Logic
+        function openNotesModal(id) {
+            const p = perfumes.find(item => item.id === id);
+            document.getElementById('modal-category').textContent = p.categoryLabel;
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-price').textContent = `$${p.price} — ${p.size}`;
+            document.getElementById('modal-top').textContent = p.top;
+            document.getElementById('modal-heart').textContent = p.heart;
+            document.getElementById('modal-base').textContent = p.base;
+            
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(p.id);
+                closeNotesModal();
+            };
+
+            const modal = document.getElementById('notes-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNotesModal() {
+            const modal = document.getElementById('notes-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Cart Functionality
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                const product = perfumes.find(p => p.id === id);
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast("Added to your shopping bag");
+        }
+
+        function updateQuantity(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-ivory/50 text-sm font-light py-12 text-center">Your shopping bag is currently empty.</p>`;
+                totalEl.textContent = "$0";
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                subtotal += item.price * item.qty;
+                return `
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <div>
+                            <h4 class="font-serif text-lg">${item.name}</h4>
+                            <p class="text-xs text-orchid">$${item.price} each</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 border border-white/20 text-xs hover:border-amethyst">-</button>
+                            <span class="text-xs w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 border border-white/20 text-xs hover:border-amethyst">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `$${subtotal}`;
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function checkoutDemo() {
+            if (cart.length === 0) {
+                showToast("Your bag is empty");
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast("Thank you! Order placed in demo mode.");
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            const successMsg = document.getElementById('contact-success');
+            successMsg.classList.remove('hidden');
+            setTimeout(() => successMsg.classList.add('hidden'), 5000);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Initialize Page
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
