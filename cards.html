@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <title>Title</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- Bootstrap CSS v5.3.8 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+         <style>
+    body {
+      background: #100b18;
+      color: white;
+    }
+
+    .perfume-card {
+      background: #1c1425;
+      border: 1px solid #7024a0;
+      border-radius: 15px;
+      overflow: hidden;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px #8e24aa66;
+      border-color: #c77dff;
+    }
+
+    .perfume-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-title {
+      color: #d291ff;
+      font-weight: bold;
+    }
+
+    .card-text {
+      color: #c5b4d3;
+    }
+
+    .price {
+      color: #c77dff;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .btn-purple {
+      background: #8e24aa;
+      color: white;
+      border-radius: 25px;
+      border: none;
+      padding: 9px 25px;
+    }
+
+    .btn-purple:hover {
+      background: #d291ff;
+      color: black;
+    }
+  </style>
+
+
+<body>
+
+<div class="container py-5">
+  <h2 class="text-center mb-5" style="color:#d291ff;">
+    Our Perfume Collection
+  </h2>
+
+  <div class="row g-4">
+
+    <!-- Card 1 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600" alt="Luxury Oud">
+        <div class="card-body text-center">
+          <h5 class="card-title">Luxury Oud</h5>
+          <p class="card-text">Elegant & Long Lasting</p>
+          <p class="price">$45.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Rose Essence">
+        <div class="card-body text-center">
+          <h5 class="card-title">Rose Essence</h5>
+          <p class="card-text">Fresh Floral Fragrance</p>
+          <p class="price">$39.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600" alt="Classic Gold">
+        <div class="card-body text-center">
+          <h5 class="card-title">Classic Gold</h5>
+          <p class="card-text">Premium Classic Scent</p>
+          <p class="price">$55.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600" alt="Royal Blossom">
+        <div class="card-body text-center">
+          <h5 class="card-title">Royal Blossom</h5>
+          <p class="card-text">Soft & Romantic</p>
+          <p class="price">$42.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="./pngwing.com.png" alt="Dark Intense">
+        <div class="card-body text-center">
+          <h5 class="card-title">Dark Intense</h5>
+          <p class="card-text">Bold Masculine Fragrance</p>
+          <p class="price">$50.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card perfume-card h-100">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600" alt="Diamond Mist">
+        <div class="card-body text-center">
+          <h5 class="card-title">Diamond Mist</h5>
+          <p class="card-text">Luxury Fresh Fragrance</p>
+          <p class="price">$60.00</p>
+          <button class="btn btn-purple">Shop Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+        
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+    </body>
+</html>
